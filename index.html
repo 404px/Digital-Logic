@@ -1,110 +1,1215 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Logic</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        
-        .container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            padding: 40px;
-            max-width: 800px;
-            width: 100%;
-        }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-        
-        .subtitle {
-            color: #666;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 16px;
-        }
-        
-        .content {
-            color: #555;
-            line-height: 1.6;
-        }
-        
-        .content p {
-            margin-bottom: 15px;
-        }
-        
-        .features {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 30px;
-        }
-        
-        .feature {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .feature h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        .feature p {
-            font-size: 14px;
-            color: #666;
-            margin: 0;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Digital Logic</h1>
-        <p class="subtitle">디지털 논리 학습 및 프로젝트</p>
-        
-        <div class="content">
-            <p>Digital Logic 프로젝트에 오신 것을 환영합니다.</p>
-            
-            <div class="features">
-                <div class="feature">
-                    <h3>📚 학습 자료</h3>
-                    <p>디지털 논리 회로 및 개념에 대한 학습 자료</p>
-                </div>
-                <div class="feature">
-                    <h3>🔧 프로젝트</h3>
-                    <p>실습 프로젝트 및 구현 예제</p>
-                </div>
-                <div class="feature">
-                    <h3>💡 개념 설명</h3>
-                    <p>기본 개념부터 심화 내용까지</p>
-                </div>
-                <div class="feature">
-                    <h3>🎯 실제 응용</h3>
-                    <p>현실의 응용 분야 및 활용 사례</p>
-                </div>
+```react
+import React, { useState, useEffect } from 'react';
+import { 
+  BookOpen, 
+  Cpu, 
+  HelpCircle, 
+  RotateCcw, 
+  CheckCircle, 
+  AlertTriangle, 
+  ArrowRight, 
+  Check, 
+  X, 
+  Sparkles,
+  Info,
+  Layers,
+  Volume2,
+  VolumeX,
+  User,
+  ShieldCheck
+} from 'lucide-react';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('summary');
+
+  return (
+    <div className="min-h-screen bg-[#0f172a] text-[#f8fafc] font-sans selection:bg-indigo-500 selection:text-white">
+      {/* Premium Header */}
+      <header className="border-b border-slate-800 bg-[#0f172a]/80 backdrop-blur sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="bg-gradient-to-tr from-indigo-500 to-cyan-400 p-2.5 rounded-xl shadow-lg shadow-indigo-500/20">
+              <Cpu className="w-6 h-6 text-slate-900 stroke-[2.5]" />
             </div>
+            <div>
+              <h1 className="text-xl font-bold bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">
+                디지털 논리 회로
+              </h1>
+              <p className="text-xs text-indigo-400 font-semibold tracking-wider uppercase">
+                대단원 III. 논리 회로 설계 마스터
+              </p>
+            </div>
+          </div>
+          
+          <nav className="flex bg-slate-900/80 p-1.5 rounded-xl border border-slate-800">
+            <button
+              onClick={() => setActiveTab('summary')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeTab === 'summary'
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              핵심 요약
+            </button>
+            <button
+              onClick={() => setActiveTab('kmap')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeTab === 'kmap'
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <Layers className="w-4 h-4" />
+              카노 맵 실습
+            </button>
+            <button
+              onClick={() => setActiveTab('simulator')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeTab === 'simulator'
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              설계 시뮬레이터
+            </button>
+            <button
+              onClick={() => setActiveTab('quiz')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeTab === 'quiz'
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <HelpCircle className="w-4 h-4" />
+              형성 평가
+            </button>
+          </nav>
         </div>
+      </header>
+
+      {/* Main Content Area */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {activeTab === 'summary' && <SummaryView />}
+        {activeTab === 'kmap' && <KMapPlayground />}
+        {activeTab === 'simulator' && <SystemSimulator />}
+        {activeTab === 'quiz' && <QuizView />}
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-900 bg-slate-950 py-6 mt-12">
+        <div className="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+          <p>© 2026 디지털 논리 회로 교육 플랫폼. 고등학교 교과과정 맞춤형 시뮬레이터.</p>
+        </div>
+      </footer>
     </div>
-</body>
-</html>
+  );
+}
+
+/* ==========================================
+   1. Summary View (학습 핵심 요약)
+   ========================================== */
+function SummaryView() {
+  return (
+    <div className="space-y-8 animate-fadeIn">
+      {/* Intro Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-blue-950 p-8 sm:p-12 border border-slate-800 shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        
+        <div className="relative z-10 max-w-3xl space-y-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+            <Sparkles className="w-3.5 h-3.5" /> 대단원 III. 논리 회로 설계
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            어렵게 느껴지던 논리 회로 설계,<br />
+            <span className="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">시각화 도구</span>로 직관적으로 깨우쳐 보세요!
+          </h2>
+          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
+            게이트 수를 줄이고 비용을 절감하는 <strong>논리식 간소화</strong>부터, 패턴으로 식을 묶는 <strong>카노 맵</strong>, 그리고 실생활 문제를 해결하는 <strong>논리 회로 구현</strong>까지 한눈에 마스터합니다.
+          </p>
+        </div>
+      </div>
+
+      {/* Grid of Sections */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Section 1 */}
+        <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-700/80 transition-all duration-300 shadow-lg flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold">1</div>
+            <h3 className="text-lg font-bold text-white">논리식의 간소화</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              복잡하게 표현된 불 대수 함수를 수학적 정리나 법칙을 적용하여 게이트와 선의 개수가 최소화된 <strong>동가 회로(Equivalent Circuit)</strong>로 단순화하는 과정입니다.
+            </p>
+            <div className="bg-slate-950 p-4 rounded-xl space-y-2 border border-slate-900">
+              <span className="text-xs text-indigo-400 font-semibold uppercase">주요 불 대수 공식</span>
+              <ul className="text-xs space-y-1.5 text-slate-300">
+                <li>• 결합 법칙: $A + (B + C) = (A + B) + C$</li>
+                <li>• 흡수 법칙: $A + A \cdot B = A$</li>
+                <li>• 분배 법칙: $A \cdot (B + C) = A \cdot B + A \cdot C$</li>
+                <li>• 드모르간의 법칙: $\overline{A \cdot B} = \bar{A} + \bar{B}$</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 2 */}
+        <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-700/80 transition-all duration-300 shadow-lg flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold">2</div>
+            <h3 className="text-lg font-bold text-white">카노 맵 (Karnaugh Map)</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              진리표의 출력을 2차원 배열 격자에 배치하고 인접한 $1$(또는 $X$)들을 $2^n$개 크기의 사각형(루프)으로 묶어 직관적으로 최적의 논리식을 추출하는 그래픽 도구입니다.
+            </p>
+            <div className="bg-slate-950 p-4 rounded-xl space-y-2 border border-slate-900">
+              <span className="text-xs text-cyan-400 font-semibold uppercase">핵심 묶기 규칙</span>
+              <ul className="text-xs space-y-1.5 text-slate-300">
+                <li>• 사각형 크기는 오직 $1, 2, 4, 8, 16$개만 가능</li>
+                <li>• 상하좌우 양끝은 서로 연결된 토러스(원통형) 인접 상태</li>
+                <li>• <strong>무관 항(Don't Care, X)</strong>은 루프를 크게 만들 때 선택적으로 포함</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 3 */}
+        <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-700/80 transition-all duration-300 shadow-lg flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold">3</div>
+            <h3 className="text-lg font-bold text-white">논리 회로 설계 흐름</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              실제 공학적 요구 조건을 체계적으로 분석하여 최적의 부품과 배선으로 동작하는 완전한 논리 게이트 회로망으로 변환하는 절차적 공학 과정입니다.
+            </p>
+            <div className="bg-slate-950 p-4 rounded-xl space-y-2 border border-slate-900">
+              <span className="text-xs text-blue-400 font-semibold uppercase">설계 표준 5단계</span>
+              <ul className="text-xs space-y-1 text-slate-300">
+                <li>1. 시스템 동작 조건 분석</li>
+                <li>2. 입출력 신호 종류 정의 및 변수화</li>
+                <li>3. 입력 조합에 따른 출력을 담은 진리표 작성</li>
+                <li>4. 카노 맵을 이용해 출력의 불 대수 간소화식 유도</li>
+                <li>5. 최적화된 식에 맞춰 실제 게이트 회로도 작성</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================
+   2. Karnaugh Map Playground (대화형 카노 맵 실습)
+   ========================================== */
+function KMapPlayground() {
+  const [vars, setVars] = useState(4); // 2, 3, or 4
+  const [cells, setCells] = useState(Array(16).fill('0')); // max 16 cells for 4-var
+  const [hoveredTermIndex, setHoveredTermIndex] = useState(null);
+
+  // Initialize cells when variable count changes
+  useEffect(() => {
+    setCells(Array(1 << vars).fill('0'));
+  }, [vars]);
+
+  const handleCellClick = (index) => {
+    setCells(prev => {
+      const next = [...prev];
+      if (next[index] === '0') next[index] = '1';
+      else if (next[index] === '1') next[index] = 'X';
+      else next[index] = '0';
+      return next;
+    });
+  };
+
+  const resetMap = () => {
+    setCells(Array(1 << vars).fill('0'));
+  };
+
+  // Solve Karnaugh Map for 2, 3, or 4 variables
+  const solveKMap = () => {
+    const numCells = 1 << vars;
+    const ones = [];
+    const dontCares = [];
+    for (let i = 0; i < numCells; i++) {
+      if (cells[i] === '1') ones.push(i);
+      else if (cells[i] === 'X') dontCares.push(i);
+    }
+
+    if (ones.length === 0) return { terms: [], expression: '0' };
+    if (ones.length + dontCares.length === numCells) return { terms: [], expression: '1' };
+
+    // Setup coordinates representation based on variable count
+    // 2-var: R=2, C=2. row indices: A=0,1; col indices: B=0,1
+    // 3-var: R=2, C=4. row indices: A=0,1; col indices: BC=00,01,11,10
+    // 4-var: R=4, C=4. row indices: AB=00,01,11,10; col indices: CD=00,01,11,10
+    const R = vars === 4 ? 4 : 2;
+    const C = vars === 2 ? 2 : 4;
+
+    const grayToBinary = [0, 1, 3, 2];
+    const binaryToGray = [0, 1, 3, 2]; // For indexes
+
+    const getMintermIndex = (r, c) => {
+      if (vars === 2) {
+        return r * 2 + c;
+      } else if (vars === 3) {
+        const cBin = grayToBinary[c];
+        return r * 4 + cBin;
+      } else {
+        const rBin = grayToBinary[r];
+        const cBin = grayToBinary[c];
+        return rBin * 4 + cBin;
+      }
+    };
+
+    // Find all valid rectangles of sizes 16, 8, 4, 2, 1
+    const validRects = [];
+    const rectSizes = [];
+    if (vars === 4) {
+      rectSizes.push({ h: 4, w: 4 }, { h: 2, w: 4 }, { h: 4, w: 2 }, { h: 2, w: 2 }, { h: 1, w: 4 }, { h: 4, w: 1 }, { h: 1, w: 2 }, { h: 2, w: 1 }, { h: 1, w: 1 });
+    } else if (vars === 3) {
+      rectSizes.push({ h: 2, w: 4 }, { h: 1, w: 4 }, { h: 2, w: 2 }, { h: 1, w: 2 }, { h: 2, w: 1 }, { h: 1, w: 1 });
+    } else {
+      rectSizes.push({ h: 2, w: 2 }, { h: 1, w: 2 }, { h: 2, w: 1 }, { h: 1, w: 1 });
+    }
+
+    for (const size of rectSizes) {
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          // Check if rectangle starting at (r, c) with size.h x size.w is valid
+          // A rectangle is valid if it only covers 1s and Xs, and has at least one 1.
+          let valid = true;
+          let coveredOnes = 0;
+          const rectMinterms = [];
+
+          for (let i = 0; i < size.h; i++) {
+            for (let j = 0; j < size.w; j++) {
+              const currR = (r + i) % R;
+              const currC = (c + j) % C;
+              const mIdx = getMintermIndex(currR, currC);
+              rectMinterms.push(mIdx);
+
+              const val = cells[mIdx];
+              if (val === '0') {
+                valid = false;
+                break;
+              }
+              if (val === '1') coveredOnes++;
+            }
+            if (!valid) break;
+          }
+
+          if (valid && coveredOnes > 0) {
+            validRects.push({
+              r, c,
+              h: size.h, w: size.w,
+              minterms: rectMinterms,
+              size: size.h * size.w
+            });
+          }
+        }
+      }
+    }
+
+    // Find Prime Implicants (PI)
+    // A rect is PI if it's not a subset of any other valid rect
+    const primeImplicants = validRects.filter(rect => {
+      return !validRects.some(other => {
+        if (other === rect) return false;
+        if (other.size <= rect.size) return false;
+        return rect.minterms.every(m => other.minterms.includes(m));
+      });
+    });
+
+    // Remove duplicates (since coordinate shifts might yield same sets of minterms)
+    const uniquePIs = [];
+    primeImplicants.forEach(pi => {
+      const isDup = uniquePIs.some(upi => {
+        return upi.minterms.length === pi.minterms.length && 
+               upi.minterms.every(m => pi.minterms.includes(m));
+      });
+      if (!isDup) uniquePIs.push(pi);
+    });
+
+    // Greedy set cover to select minimal set of PIs covering all 'ones'
+    let uncoveredOnes = [...ones];
+    const selectedPIs = [];
+
+    // 1. Core Essential Prime Implicants (EPI)
+    // Find minterms that are covered by exactly ONE prime implicant
+    const piCoverCount = {};
+    uncoveredOnes.forEach(m => {
+      piCoverCount[m] = uniquePIs.filter(pi => pi.minterms.includes(m));
+    });
+
+    Object.keys(piCoverCount).forEach(m => {
+      const coveringPIs = piCoverCount[m];
+      if (coveringPIs.length === 1) {
+        const epi = coveringPIs[0];
+        if (!selectedPIs.includes(epi)) {
+          selectedPIs.push(epi);
+          uncoveredOnes = uncoveredOnes.filter(o => !epi.minterms.includes(o));
+        }
+      }
+    });
+
+    // 2. Select remaining PIs based on greedy coverage of remaining ones
+    while (uncoveredOnes.length > 0) {
+      let bestPI = null;
+      let maxCover = -1;
+
+      uniquePIs.forEach(pi => {
+        if (selectedPIs.includes(pi)) return;
+        const coverCount = pi.minterms.filter(m => uncoveredOnes.includes(m)).length;
+        if (coverCount > maxCover) {
+          maxCover = coverCount;
+          bestPI = pi;
+        }
+      });
+
+      if (bestPI && maxCover > 0) {
+        selectedPIs.push(bestPI);
+        uncoveredOnes = uncoveredOnes.filter(o => !bestPI.minterms.includes(o));
+      } else {
+        break; // No more progress can be made
+      }
+    }
+
+    // Convert Selected PIs to boolean terms
+    const getAlgebraicTerm = (pi) => {
+      // Collect covered rows and cols
+      const activeRows = [];
+      const activeCols = [];
+      for (let i = 0; i < pi.h; i++) activeRows.push((pi.r + i) % R);
+      for (let j = 0; j < pi.w; j++) activeCols.push((pi.c + j) % C);
+
+      let rowTerm = '';
+      let colTerm = '';
+
+      if (vars === 4) {
+        // Inputs: A, B for Rows; C, D for Columns
+        // Rows mapping: 0 -> 00, 1 -> 01, 2 -> 11, 3 -> 10
+        if (activeRows.length < 4) {
+          const codes = activeRows.map(r => grayToBinary[r]); // convert row index back to binary value
+          const aVals = codes.map(c => (c >> 1) & 1);
+          const bVals = codes.map(c => c & 1);
+          
+          const aSame = aVals.every(v => v === aVals[0]);
+          const bSame = bVals.every(v => v === bVals[0]);
+
+          if (aSame) rowTerm += aVals[0] === 1 ? 'A' : 'Ā';
+          if (bSame) rowTerm += bVals[0] === 1 ? 'B' : 'B̄';
+        }
+
+        if (activeCols.length < 4) {
+          const codes = activeCols.map(c => grayToBinary[c]);
+          const cVals = codes.map(v => (v >> 1) & 1);
+          const dVals = codes.map(v => v & 1);
+
+          const cSame = cVals.every(v => v === cVals[0]);
+          const dSame = dVals.every(v => v === dVals[0]);
+
+          if (cSame) colTerm += cVals[0] === 1 ? 'C' : 'C̄';
+          if (dSame) colTerm += dVals[0] === 1 ? 'D' : 'D̄';
+        }
+      } else if (vars === 3) {
+        // Inputs: A for Rows; B, C for Columns
+        if (activeRows.length < 2) {
+          rowTerm += activeRows[0] === 1 ? 'A' : 'Ā';
+        }
+
+        if (activeCols.length < 4) {
+          const codes = activeCols.map(c => grayToBinary[c]);
+          const bVals = codes.map(v => (v >> 1) & 1);
+          const cVals = codes.map(v => v & 1);
+
+          const bSame = bVals.every(v => v === bVals[0]);
+          const cSame = cVals.every(v => v === cVals[0]);
+
+          if (bSame) colTerm += bVals[0] === 1 ? 'B' : 'B̄';
+          if (cSame) colTerm += cVals[0] === 1 ? 'C' : 'C̄';
+        }
+      } else if (vars === 2) {
+        // Inputs: A for Rows, B for Columns
+        if (activeRows.length < 2) {
+          rowTerm += activeRows[0] === 1 ? 'A' : 'Ā';
+        }
+        if (activeCols.length < 2) {
+          colTerm += activeCols[0] === 1 ? 'B' : 'B̄';
+        }
+      }
+
+      return rowTerm + colTerm || '1';
+    };
+
+    const formattedTerms = selectedPIs.map((pi, idx) => ({
+      term: getAlgebraicTerm(pi),
+      minterms: pi.minterms,
+      color: `hsla(${idx * 75 % 360}, 85%, 65%, 1)`
+    }));
+
+    // Output final expression
+    const expression = formattedTerms.map(t => t.term).join(' + ') || '0';
+
+    return { terms: formattedTerms, expression };
+  };
+
+  const solution = solveKMap();
+
+  // Helper variables for loop color assignments
+  const getCellLoopBorders = (mIdx) => {
+    return solution.terms
+      .map((term, tIdx) => {
+        if (term.minterms.includes(mIdx)) {
+          return {
+            color: term.color,
+            isHovered: hoveredTermIndex === tIdx
+          };
+        }
+        return null;
+      })
+      .filter(Boolean);
+  };
+
+  return (
+    <div className="space-y-8 animate-fadeIn">
+      {/* Title */}
+      <div>
+        <h2 className="text-2xl font-bold flex items-center gap-2">
+          <Layers className="w-6 h-6 text-indigo-400" /> 대화형 카노 맵 솔버 및 놀이터
+        </h2>
+        <p className="text-slate-400 text-sm mt-1">
+          셀을 마우스로 클릭하여 <strong>0 ➔ 1 ➔ X(무관 항)</strong> 순으로 값을 변경해보세요. 실시간으로 카노 맵 알고리즘이 동작하며 묶음 루프와 최적화 수식을 제공합니다.
+        </p>
+      </div>
+
+      {/* Select Variables Controls */}
+      <div className="flex flex-wrap items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+        <span className="text-sm font-semibold text-slate-300">변수 개수 선택:</span>
+        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+          {[2, 3, 4].map(v => (
+            <button
+              key={v}
+              onClick={() => setVars(v)}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 ${
+                vars === v
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {v}변수
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={resetMap}
+          className="ml-auto flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all duration-200"
+        >
+          <RotateCcw className="w-3.5 h-3.5" /> 초기화
+        </button>
+      </div>
+
+      {/* Grid Layout of Map and Output */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Karnaugh Map Display Grid */}
+        <div className="lg:col-span-7 bg-slate-900/40 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl flex flex-col items-center">
+          <span className="text-xs font-extrabold text-indigo-400 tracking-widest uppercase mb-4">Karnaugh Map Grid</span>
+          
+          {vars === 2 && (
+            <div className="grid grid-cols-3 gap-2 w-full max-w-[280px]">
+              <div></div>
+              <div className="text-center font-semibold text-sm text-slate-400">B = 0</div>
+              <div className="text-center font-semibold text-sm text-slate-400">B = 1</div>
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-sm text-slate-400">A = 0</div>
+              <KMapCell index={0} val={cells[0]} onClick={() => handleCellClick(0)} loops={getCellLoopBorders(0)} />
+              <KMapCell index={1} val={cells[1]} onClick={() => handleCellClick(1)} loops={getCellLoopBorders(1)} />
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-sm text-slate-400">A = 1</div>
+              <KMapCell index={2} val={cells[2]} onClick={() => handleCellClick(2)} loops={getCellLoopBorders(2)} />
+              <KMapCell index={3} val={cells[3]} onClick={() => handleCellClick(3)} loops={getCellLoopBorders(3)} />
+            </div>
+          )}
+
+          {vars === 3 && (
+            <div className="grid grid-cols-5 gap-2 w-full max-w-[420px]">
+              <div></div>
+              {['00', '01', '11', '10'].map(bc => (
+                <div key={bc} className="text-center font-semibold text-xs text-slate-400 py-1">BC = {bc}</div>
+              ))}
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-sm text-slate-400">A = 0</div>
+              <KMapCell index={0} val={cells[0]} onClick={() => handleCellClick(0)} loops={getCellLoopBorders(0)} />
+              <KMapCell index={1} val={cells[1]} onClick={() => handleCellClick(1)} loops={getCellLoopBorders(1)} />
+              <KMapCell index={3} val={cells[3]} onClick={() => handleCellClick(3)} loops={getCellLoopBorders(3)} />
+              <KMapCell index={2} val={cells[2]} onClick={() => handleCellClick(2)} loops={getCellLoopBorders(2)} />
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-sm text-slate-400">A = 1</div>
+              <KMapCell index={4} val={cells[4]} onClick={() => handleCellClick(4)} loops={getCellLoopBorders(4)} />
+              <KMapCell index={5} val={cells[5]} onClick={() => handleCellClick(5)} loops={getCellLoopBorders(5)} />
+              <KMapCell index={7} val={cells[7]} onClick={() => handleCellClick(7)} loops={getCellLoopBorders(7)} />
+              <KMapCell index={6} val={cells[6]} onClick={() => handleCellClick(6)} loops={getCellLoopBorders(6)} />
+            </div>
+          )}
+
+          {vars === 4 && (
+            <div className="grid grid-cols-5 gap-2 w-full max-w-[460px]">
+              <div></div>
+              {['00', '01', '11', '10'].map(cd => (
+                <div key={cd} className="text-center font-semibold text-xs text-slate-400 py-1">CD = {cd}</div>
+              ))}
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-xs text-slate-400">AB = 00</div>
+              <KMapCell index={0} val={cells[0]} onClick={() => handleCellClick(0)} loops={getCellLoopBorders(0)} />
+              <KMapCell index={1} val={cells[1]} onClick={() => handleCellClick(1)} loops={getCellLoopBorders(1)} />
+              <KMapCell index={3} val={cells[3]} onClick={() => handleCellClick(3)} loops={getCellLoopBorders(3)} />
+              <KMapCell index={2} val={cells[2]} onClick={() => handleCellClick(2)} loops={getCellLoopBorders(2)} />
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-xs text-slate-400">AB = 01</div>
+              <KMapCell index={4} val={cells[4]} onClick={() => handleCellClick(4)} loops={getCellLoopBorders(4)} />
+              <KMapCell index={5} val={cells[5]} onClick={() => handleCellClick(5)} loops={getCellLoopBorders(5)} />
+              <KMapCell index={7} val={cells[7]} onClick={() => handleCellClick(7)} loops={getCellLoopBorders(7)} />
+              <KMapCell index={6} val={cells[6]} onClick={() => handleCellClick(6)} loops={getCellLoopBorders(6)} />
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-xs text-slate-400">AB = 11</div>
+              <KMapCell index={12} val={cells[12]} onClick={() => handleCellClick(12)} loops={getCellLoopBorders(12)} />
+              <KMapCell index={13} val={cells[13]} onClick={() => handleCellClick(13)} loops={getCellLoopBorders(13)} />
+              <KMapCell index={15} val={cells[15]} onClick={() => handleCellClick(15)} loops={getCellLoopBorders(15)} />
+              <KMapCell index={14} val={cells[14]} onClick={() => handleCellClick(14)} loops={getCellLoopBorders(14)} />
+
+              <div className="flex items-center justify-end pr-2 font-semibold text-xs text-slate-400">AB = 10</div>
+              <KMapCell index={8} val={cells[8]} onClick={() => handleCellClick(8)} loops={getCellLoopBorders(8)} />
+              <KMapCell index={9} val={cells[9]} onClick={() => handleCellClick(9)} loops={getCellLoopBorders(9)} />
+              <KMapCell index={11} val={cells[11]} onClick={() => handleCellClick(11)} loops={getCellLoopBorders(11)} />
+              <KMapCell index={10} val={cells[10]} onClick={() => handleCellClick(10)} loops={getCellLoopBorders(10)} />
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-4 text-xs text-slate-400 justify-center">
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700 block"></span> 미지정 (0)</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500/20 border border-indigo-500 block"></span> 활성 (1)</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500/20 border border-emerald-500 block"></span> 무관 항 (X)</span>
+          </div>
+        </div>
+
+        {/* Solver Logic Output Panel */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="bg-slate-900/40 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+            <span className="text-xs font-extrabold text-cyan-400 tracking-widest uppercase block">Simplified Expression</span>
+            
+            {/* Logic Formula Display */}
+            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-900 flex flex-col items-center justify-center min-h-[100px]">
+              <span className="text-slate-500 text-xs font-medium self-start mb-2">논리 출력식 Y :</span>
+              <div className="text-2xl font-extrabold tracking-wide text-white font-mono break-all text-center">
+                Y = {solution.expression}
+              </div>
+            </div>
+
+            {/* Loop Terms Mapping List */}
+            <div className="space-y-3">
+              <span className="text-xs font-semibold text-slate-400 block">검출된 최소항 묶음(Prime Implicants) :</span>
+              {solution.terms.length === 0 ? (
+                <div className="text-sm text-slate-500 italic py-2">
+                  활성화된 최소항(1)이 없어 논리 출력이 항상 0 상태입니다.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {solution.terms.map((term, tIdx) => (
+                    <div
+                      key={tIdx}
+                      onMouseEnter={() => setHoveredTermIndex(tIdx)}
+                      onMouseLeave={() => setHoveredTermIndex(null)}
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border transition-all duration-200 cursor-pointer"
+                      style={{ 
+                        borderColor: hoveredTermIndex === tIdx ? term.color : '#1e293b',
+                        boxShadow: hoveredTermIndex === tIdx ? `0 0 12px ${term.color}15` : 'none'
+                      }}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="w-3.5 h-3.5 rounded-full block border" style={{ backgroundColor: `${term.color}20`, borderColor: term.color }}></span>
+                        <span className="font-mono font-bold text-base text-slate-100">{term.term}</span>
+                      </div>
+                      <span className="text-xs font-mono text-slate-500">
+                        Minterms: ({term.minterms.join(', ')})
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Tips Card */}
+          <div className="bg-indigo-950/20 border border-indigo-900/40 rounded-2xl p-5 flex items-start gap-3">
+            <Info className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <h4 className="text-sm font-bold text-indigo-300">카노 맵 마스터하기 Tip</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                더 큰 묶음(사각 루프)을 묶을수록 탈락되는 변수가 많아져 수식이 더욱 간단해집니다! 8칸을 묶으면 변수 3개가 제거되고, 4칸을 묶으면 변수 2개가 제거됩니다. 이 솔버로 직접 다양한 패턴을 연습해보세요.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Single Cell on the K-Map
+function KMapCell({ index, val, onClick, loops }) {
+  const isOne = val === '1';
+  const isX = val === 'X';
+
+  return (
+    <button
+      onClick={onClick}
+      className={`relative w-full aspect-square rounded-2xl flex flex-col items-center justify-center transition-all duration-200 select-none group focus:outline-none border-2 ${
+        isOne
+          ? 'bg-indigo-500/10 border-indigo-500 text-indigo-300'
+          : isX
+          ? 'bg-emerald-500/10 border-emerald-500 text-emerald-300'
+          : 'bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-600 hover:text-slate-400'
+      }`}
+    >
+      {/* Inner Minterm Index Label */}
+      <span className="absolute top-1.5 left-2 text-[9px] font-mono text-slate-600 font-bold group-hover:text-slate-400 transition-colors">
+        m{index}
+      </span>
+
+      {/* Main Cell Value */}
+      <span className="text-xl font-black font-mono tracking-tight mt-1">
+        {val}
+      </span>
+
+      {/* Decorative colored dots inside cell indicating loop memberships */}
+      <div className="absolute bottom-1.5 flex gap-1 justify-center w-full">
+        {loops.map((loop, idx) => (
+          <span
+            key={idx}
+            className="w-1.5 h-1.5 rounded-full block transition-transform duration-200"
+            style={{ 
+              backgroundColor: loop.color,
+              transform: loop.isHovered ? 'scale(1.3)' : 'scale(1)'
+            }}
+          ></span>
+        ))}
+      </div>
+    </button>
+  );
+}
+
+/* ==========================================
+   3. System Simulator (자동차 안전벨트 안내 시스템)
+   ========================================== */
+function SystemSimulator() {
+  // Inputs representation (Occupancy & Buckle states)
+  // Driver (a), Passenger (b), Rear Left (c), Rear Right (d)
+  const [seats, setSeats] = useState({
+    a: { occupied: true, buckled: true, name: '운전자 (A)' },
+    b: { occupied: false, buckled: false, name: '동승자 (B)' },
+    c: { occupied: false, buckled: false, name: '뒷좌석 좌측 (C)' },
+    d: { occupied: false, buckled: false, name: '뒷좌석 우측 (D)' }
+  });
+
+  const [soundOn, setSoundOn] = useState(false);
+
+  const toggleOccupied = (key) => {
+    setSeats(prev => ({
+      ...prev,
+      [key]: {
+        ...prev[key],
+        occupied: !prev[key].occupied,
+        // Reset belt to unbuckled if they leave seat, otherwise default to unbuckled on entry
+        buckled: !prev[key].occupied ? false : prev[key].buckled
+      }
+    }));
+  };
+
+  const toggleBuckled = (key) => {
+    if (!seats[key].occupied) return; // Can't buckle an empty seat
+    setSeats(prev => ({
+      ...prev,
+      [key]: {
+        ...prev[key],
+        buckled: !prev[key].buckled
+      }
+    }));
+  };
+
+  // Logic calculation according to textbook formulas (p.98)
+  // a, b, c, d is 1 if UNBUCKLED, 0 if BUCKLED
+  // However, we only care about seat occupancy too!
+  // Warn condition = Seated AND Unbuckled
+  // Let's calculate for each seat
+  const seatWarn = {
+    a: seats.a.occupied && !seats.a.buckled,
+    b: seats.b.occupied && !seats.b.buckled,
+    c: seats.c.occupied && !seats.c.buckled,
+    d: seats.d.occupied && !seats.d.buckled
+  };
+
+  // Warning light outcomes (w, x, y, z)
+  // 1 (on / alarm) if warn is true, 0 (off) if false
+  const outputs = {
+    w: seatWarn.a ? 1 : 0,
+    x: seatWarn.b ? 1 : 0,
+    y: seatWarn.c ? 1 : 0,
+    z: seatWarn.d ? 1 : 0,
+    // Master alarm L: 1 if ANY warning light is active
+    L: (seatWarn.a || seatWarn.b || seatWarn.c || seatWarn.d) ? 1 : 0
+  };
+
+  return (
+    <div className="space-y-8 animate-fadeIn">
+      {/* Title */}
+      <div>
+        <h2 className="text-2xl font-bold flex items-center gap-2">
+          <ShieldCheck className="w-6 h-6 text-indigo-400" /> 자동차 안전벨트 안내 시스템 설계 시뮬레이터 (p.95)
+        </h2>
+        <p className="text-slate-400 text-sm mt-1">
+          교과서의 4채널 입출력 설계를 완벽히 구현했습니다. 각 좌석의 <strong>탑승 센서(압력)</strong>와 <strong>안전벨트 체결 센서</strong> 신호를 결합하여 최종 Warning LED와 마스터 알람($L$)의 게이트 흐름을 관찰하세요.
+        </p>
+      </div>
+
+      {/* Main Grid: Control Panel & Car Mockup Visualization */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        {/* Left Side: Seat Control Panel */}
+        <div className="lg:col-span-6 bg-slate-900/40 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-6">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-extrabold text-indigo-400 tracking-widest uppercase block">Seat Sensor Control Panel</span>
+            <button
+              onClick={() => setSoundOn(!soundOn)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200 ${
+                soundOn
+                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-400 hover:bg-rose-500/20'
+                  : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-300'
+              }`}
+            >
+              {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              부저 {soundOn ? '소리 켬' : '음소거'}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {Object.keys(seats).map(key => {
+              const seat = seats[key];
+              const isWarn = seatWarn[key];
+              return (
+                <div
+                  key={key}
+                  className={`p-5 rounded-2xl border transition-all duration-300 space-y-4 ${
+                    isWarn
+                      ? 'bg-rose-950/20 border-rose-500/30'
+                      : seat.occupied
+                      ? 'bg-indigo-950/10 border-indigo-500/20'
+                      : 'bg-slate-950/40 border-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold text-slate-100 flex items-center gap-1.5">
+                      <User className={`w-4 h-4 ${seat.occupied ? 'text-indigo-400' : 'text-slate-600'}`} />
+                      {seat.name}
+                    </span>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide border ${
+                      isWarn
+                        ? 'bg-rose-500/10 border-rose-500/20 text-rose-400 animate-pulse'
+                        : seat.occupied
+                        ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                        : 'bg-slate-900 border-slate-800 text-slate-500'
+                    }`}>
+                      {isWarn ? '경고 상태' : seat.occupied ? '정상 탑승' : '빈 좌석'}
+                    </span>
+                  </div>
+
+                  {/* Sensor Toggles */}
+                  <div className="space-y-2">
+                    <button
+                      onClick={() => toggleOccupied(key)}
+                      className={`w-full py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-between transition-all duration-200 ${
+                        seat.occupied
+                          ? 'bg-slate-800 border-indigo-500/40 text-slate-100'
+                          : 'bg-slate-950 border-slate-800 text-slate-500 hover:text-slate-400'
+                      }`}
+                    >
+                      <span>압력 센서 (탑승 여부)</span>
+                      <span>{seat.occupied ? '탑승 중' : '비어있음'}</span>
+                    </button>
+
+                    <button
+                      onClick={() => toggleBuckled(key)}
+                      disabled={!seat.occupied}
+                      className={`w-full py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-between transition-all duration-200 ${
+                        !seat.occupied
+                          ? 'bg-slate-950/30 border-slate-900 text-slate-700 cursor-not-allowed'
+                          : seat.buckled
+                          ? 'bg-emerald-950/10 border-emerald-500/40 text-emerald-400'
+                          : 'bg-rose-950/20 border-rose-500/40 text-rose-400 animate-pulseFast'
+                      }`}
+                    >
+                      <span>안전벨트 스위치</span>
+                      <span className="font-bold">{seat.buckled ? '착용 완료' : '미착용'}</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right Side: Car Wireframe Simulation */}
+        <div className="lg:col-span-6 bg-slate-900/40 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl flex flex-col justify-between space-y-6">
+          <span className="text-xs font-extrabold text-cyan-400 tracking-widest uppercase block">Car Cabin Real-time Mockup</span>
+
+          {/* Car Interior Top-Down Layout */}
+          <div className="relative w-full max-w-[340px] aspect-[4/5] mx-auto bg-slate-950/80 rounded-full border-4 border-slate-800 shadow-2xl overflow-hidden p-6">
+            <div className="absolute inset-x-0 top-0 h-10 bg-slate-900 border-b border-slate-800 rounded-t-full flex items-center justify-center">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">FRONT</span>
+            </div>
+
+            {/* Warning Alarm Indicator Banner */}
+            {outputs.L === 1 && (
+              <div className="absolute inset-x-0 top-16 mx-auto w-max px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold flex items-center gap-1.5 animate-bounce z-10">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
+                <span>주 경고알람 작동 중!</span>
+                {soundOn && <span className="sr-only">Beep! Beep!</span>}
+              </div>
+            )}
+
+            {/* Rear windshield decoration */}
+            <div className="absolute inset-x-0 bottom-0 h-10 bg-slate-900 border-t border-slate-800 rounded-b-full"></div>
+
+            {/* 4 Seat layout */}
+            <div className="grid grid-cols-2 gap-y-12 gap-x-8 h-full py-12">
+              {/* Driver Seat (a) */}
+              <div className="flex flex-col items-center justify-center">
+                <div className={`w-16 h-18 rounded-2xl border-2 flex flex-col items-center justify-center transition-all duration-300 ${
+                  seatWarn.a 
+                    ? 'border-rose-500 bg-rose-500/10 text-rose-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]' 
+                    : seats.a.occupied
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                    : 'border-slate-800 bg-slate-900 text-slate-600'
+                }`}>
+                  <User className="w-6 h-6 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold mt-1">운전석 (a)</span>
+                </div>
+                <IndicatorLed active={outputs.w === 1} label="LED w" />
+              </div>
+
+              {/* Front Passenger Seat (b) */}
+              <div className="flex flex-col items-center justify-center">
+                <div className={`w-16 h-18 rounded-2xl border-2 flex flex-col items-center justify-center transition-all duration-300 ${
+                  seatWarn.b 
+                    ? 'border-rose-500 bg-rose-500/10 text-rose-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]' 
+                    : seats.b.occupied
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                    : 'border-slate-800 bg-slate-900 text-slate-600'
+                }`}>
+                  <User className="w-6 h-6 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold mt-1">조수석 (b)</span>
+                </div>
+                <IndicatorLed active={outputs.x === 1} label="LED x" />
+              </div>
+
+              {/* Rear Left (c) */}
+              <div className="flex flex-col items-center justify-center">
+                <div className={`w-16 h-18 rounded-2xl border-2 flex flex-col items-center justify-center transition-all duration-300 ${
+                  seatWarn.c 
+                    ? 'border-rose-500 bg-rose-500/10 text-rose-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]' 
+                    : seats.c.occupied
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                    : 'border-slate-800 bg-slate-900 text-slate-600'
+                }`}>
+                  <User className="w-6 h-6 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold mt-1">뒷좌석 좌 (c)</span>
+                </div>
+                <IndicatorLed active={outputs.y === 1} label="LED y" />
+              </div>
+
+              {/* Rear Right (d) */}
+              <div className="flex flex-col items-center justify-center">
+                <div className={`w-16 h-18 rounded-2xl border-2 flex flex-col items-center justify-center transition-all duration-300 ${
+                  seatWarn.d 
+                    ? 'border-rose-500 bg-rose-500/10 text-rose-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]' 
+                    : seats.d.occupied
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                    : 'border-slate-800 bg-slate-900 text-slate-600'
+                }`}>
+                  <User className="w-6 h-6 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold mt-1">뒷좌석 우 (d)</span>
+                </div>
+                <IndicatorLed active={outputs.z === 1} label="LED z" />
+              </div>
+            </div>
+          </div>
+
+          {/* Logic Summary representation */}
+          <div className="bg-slate-950 p-4 rounded-2xl border border-slate-900 space-y-2">
+            <span className="text-[10px] text-indigo-400 font-bold tracking-wider uppercase block">유도된 최적 간소화식 (p.98)</span>
+            <div className="grid grid-cols-2 gap-2 text-xs font-mono text-slate-300">
+              <div className="flex justify-between p-1.5 bg-slate-900 rounded-lg">
+                <span className="text-slate-500">개별 경고 :</span>
+                <span>$w = a, x = b, y = c, z = d$</span>
+              </div>
+              <div className="flex justify-between p-1.5 bg-slate-900 rounded-lg">
+                <span className="text-slate-500">마스터 알람 :</span>
+                <span className="text-cyan-400 font-bold">$L = a + b + c + d$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+function IndicatorLed({ active, label }) {
+  return (
+    <div className="flex flex-col items-center mt-2.5 space-y-1">
+      <span className={`w-3.5 h-3.5 rounded-full border transition-all duration-300 ${
+        active 
+          ? 'bg-rose-500 border-rose-400 shadow-[0_0_10px_rgba(239,68,68,0.8)] animate-pulse' 
+          : 'bg-emerald-500 border-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.3)]'
+      }`}></span>
+      <span className="text-[9px] font-bold font-mono text-slate-500 uppercase">{label}</span>
+    </div>
+  );
+}
+
+/* ==========================================
+   4. Quiz View (대단원 형성 평가)
+   ========================================== */
+const QUIZ_DATA = [
+  {
+    id: 1,
+    question: "불 대수의 기본 정리 중 옳지 않은 식은 무엇입니까?",
+    options: [
+      "A + 1 = 1",
+      "A · 0 = 0",
+      "A + Ā = 1",
+      "A + A = 2A",
+      "Ā̄ = A"
+    ],
+    answer: 3, // index 3 is 2A
+    explanation: "불 대수(Boolean algebra)에는 '2'라는 기호가 존재하지 않으며, 이진 상태(0 또는 1)만 취급합니다. 동일한 변수를 합연산(OR)하면 자기 자신과 같으므로 $A + A = A$ 가 참입니다."
+  },
+  {
+    id: 2,
+    question: "논리식 Y = AB + AB̄ + ĀB 를 최소 간소화한 최종 논리식으로 올바른 것은 무엇입니까?",
+    options: [
+      "Y = A + B",
+      "Y = AB",
+      "Y = Ā + B̄",
+      "Y = A + B̄",
+      "Y = ĀB"
+    ],
+    answer: 0, // Y = A + B
+    explanation: "분배 법칙을 활용하면 $Y = A(B + B̄) + ĀB$ 입니다. $B + B̄ = 1$ 이므로 식은 $A + ĀB$ 가 됩니다. 분배법칙을 다시 전개하면 $(A + Ā)(A + B) = 1 \cdot (A + B) = A + B$ 입니다."
+  },
+  {
+    id: 3,
+    question: "드모르간의 법칙을 논리식 Y = Ā + B̄ 에 올바르게 적용하여 변환한 것은 무엇입니까?",
+    options: [
+      "Y = A · B",
+      "Y = A + B",
+      "Y = ̅A̅ ̅·̅ ̅B̅",
+      "Y = ̅A̅ ̅+̅ ̅B̅",
+      "Y = ̅A̅ · B"
+    ],
+    answer: 2, // \bar{A \cdot B}
+    explanation: "드모르간의 법칙에 따르면 각 변수의 보수(부정)들의 합은 전체 곱의 부정과 동치입니다. 따라서 $\\bar{A} + \\bar{B} = \\overline{A \\cdot B}$ 가 성립합니다."
+  },
+  {
+    id: 4,
+    question: "3변수 카노 맵에서 최대로 묶어낼 수 있는 인접 셀의 개수가 될 수 없는 것은 무엇입니까?",
+    options: [
+      "1개",
+      "2개",
+      "4개",
+      "6개",
+      "8개"
+    ],
+    answer: 3, // 6개
+    explanation: "카노 맵에서 인접한 셀을 묶는 루프의 크기는 반드시 2의 거듭제곱($2^n$) 형태여야 합니다. 즉, $1, 2, 4, 8, 16$개 단위로만 묶을 수 있으며, $6$개는 묶을 수 없습니다."
+  },
+  {
+    id: 5,
+    question: "자동차 안전벨트 안내 시스템(p.95)에서 '주 알람 부저(L)'가 동작하는 조건으로 올바른 것은 무엇입니까?",
+    options: [
+      "모든 좌석이 비어있을 때",
+      "운전자만 벨트를 풀었을 때",
+      "탑승 중인 모든 탑승자가 안전벨트를 올바르게 체결했을 때",
+      "탑승한 승객 중 최소 1명 이상이 안전벨트를 미착용했을 때",
+      "엔진이 꺼진 상태일 때"
+    ],
+    answer: 3,
+    explanation: "안전벨트 미착용 경고 시스템의 주 알람($L$)은 탑승 중인 상태이면서 안전벨트 스위치가 미착용 신호(1)를 보내는 인원이 차량 내에 '최소 1명 이상' 존재할 때(OR 논리합 조건) 경고를 내보내도록 설계됩니다."
+  }
+];
+
+function QuizView() {
+  const [currentQuizIdx, setCurrentQuizIdx] = useState(0);
+  const [selectedOpt, setSelectedOpt] = useState(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [score, setScore] = useState(0);
+  const [quizFinished, setQuizFinished] = useState(false);
+
+  const handleNext = () => {
+    setSelectedOpt(null);
+    setIsSubmitted(false);
+    if (currentQuizIdx < QUIZ_DATA.length - 1) {
+      setCurrentQuizIdx(prev => prev + 1);
+    } else {
+      setQuizFinished(true);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (selectedOpt === null) return;
+    setIsSubmitted(true);
+    if (selectedOpt === QUIZ_DATA[currentQuizIdx].answer) {
+      setScore(prev => prev + 1);
+    }
+  };
+
+  const restartQuiz = () => {
+    setCurrentQuizIdx(0);
+    setSelectedOpt(null);
+    setIsSubmitted(false);
+    setScore(0);
+    setQuizFinished(false);
+  };
+
+  const currentQuiz = QUIZ_DATA[currentQuizIdx];
+
+  if (quizFinished) {
+    return (
+      <div className="max-w-2xl mx-auto bg-slate-900/40 p-8 rounded-3xl border border-slate-800 shadow-xl text-center space-y-6 animate-fadeIn">
+        <div className="w-16 h-16 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto border border-indigo-500/20">
+          <CheckCircle className="w-8 h-8" />
+        </div>
+        <div className="space-y-2">
+          <h3 className="text-2xl font-bold text-white">퀴즈를 모두 완료했습니다!</h3>
+          <p className="text-slate-400 text-sm">대단원 III. 논리 회로 설계 형성평가 결과</p>
+        </div>
+        
+        {/* Scorecard */}
+        <div className="bg-slate-950 p-6 rounded-2xl border border-slate-900 max-w-sm mx-auto">
+          <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider block">최종 학업 성취도</span>
+          <span className="text-5xl font-black text-white font-mono mt-2 block">
+            {score} <span className="text-2xl text-slate-600">/ {QUIZ_DATA.length}</span>
+          </span>
+          <p className="text-xs text-indigo-400 font-semibold mt-3">
+            {score === QUIZ_DATA.length ? '🥇 완벽해요! 마스터 레벨에 도달했습니다.' : score >= 3 ? '🥈 좋은 실력입니다! 조금만 더 복습해봐요.' : '📚 핵심 개념 정리를 다시 읽어보세요!'}
+          </p>
+        </div>
+
+        <button
+          onClick={restartQuiz}
+          className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md transition-all duration-200"
+        >
+          처음부터 다시 풀기
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto bg-slate-900/40 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-6 animate-fadeIn">
+      {/* Progress Bar */}
+      <div className="space-y-2">
+        <div className="flex justify-between text-xs text-slate-400 font-semibold">
+          <span>형성 평가 문제 ({currentQuizIdx + 1} / {QUIZ_DATA.length})</span>
+          <span>진행률 {Math.round(((currentQuizIdx + 1) / QUIZ_DATA.length) * 100)}%</span>
+        </div>
+        <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-indigo-600 transition-all duration-300"
+            style={{ width: `${((currentQuizIdx + 1) / QUIZ_DATA.length) * 100}%` }}
+          ></div>
+        </div>
+      </div>
+
+      {/* Question Text */}
+      <div className="space-y-3">
+        <span className="inline-block text-xs font-bold text-indigo-400 uppercase tracking-widest">Question {currentQuiz.id}</span>
+        <h3 className="text-lg sm:text-xl font-bold text-slate-100 leading-relaxed">
+          {currentQuiz.question}
+        </h3>
+      </div>
+
+      {/* Options List */}
+      <div className="space-y-2.5">
+        {currentQuiz.options.map((opt, optIdx) => {
+          const isSelected = selectedOpt === optIdx;
+          const isCorrect = optIdx === currentQuiz.answer;
+          
+          let optStyles = 'bg-slate-950 border-slate-900 hover:border-slate-800 text-slate-300';
+          if (isSelected) {
+            optStyles = 'bg-indigo-500/10 border-indigo-600 text-indigo-200';
+          }
+          if (isSubmitted) {
+            if (isCorrect) {
+              optStyles = 'bg-emerald-500/10 border-emerald-500 text-emerald-300 font-semibold';
+            } else if (isSelected) {
+              optStyles = 'bg-rose-500/10 border-rose-500 text-rose-300';
+            } else {
+              optStyles = 'bg-slate-950/40 border-slate-900 text-slate-600 opacity-60';
+            }
+          }
+
+          return (
+            <button
+              key={optIdx}
+              onClick={() => !isSubmitted && setSelectedOpt(optIdx)}
+              disabled={isSubmitted}
+              className={`w-full p-4 rounded-xl border text-left text-sm font-medium flex items-center justify-between transition-all duration-200 ${optStyles}`}
+            >
+              <span>{opt}</span>
+              {isSubmitted && isCorrect && <Check className="w-4 h-4 text-emerald-400" />}
+              {isSubmitted && isSelected && !isCorrect && <X className="w-4 h-4 text-rose-400" />}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Bottom Control buttons */}
+      <div className="flex justify-between items-center pt-4 border-t border-slate-900">
+        {!isSubmitted ? (
+          <button
+            onClick={handleSubmit}
+            disabled={selectedOpt === null}
+            className={`px-6 py-2 rounded-xl font-bold text-sm shadow-md transition-all duration-200 ${
+              selectedOpt !== null
+                ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-900'
+            }`}
+          >
+            정답 제출
+          </button>
+        ) : (
+          <button
+            onClick={handleNext}
+            className="ml-auto px-6 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm flex items-center gap-1.5 transition-all duration-200"
+          >
+            <span>{currentQuizIdx === QUIZ_DATA.length - 1 ? '결과 보기' : '다음 문제'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Answer Explanation Box */}
+      {isSubmitted && (
+        <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-900 space-y-2 animate-slideUp">
+          <span className="text-xs font-bold uppercase tracking-wider block text-slate-400">💡 정답 해설</span>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            {currentQuiz.explanation}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+```
